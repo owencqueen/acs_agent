@@ -39,8 +39,14 @@ Environment Variables:
     ACS_CACHE_PATH: Path to cache directory for metadata storage
 """
 
-__version__ = "0.1.0"
+from importlib import metadata
+
 __author__ = "ACS Agent Maintainers"
+
+try:
+    __version__ = metadata.version("acs-agent")
+except metadata.PackageNotFoundError:
+    __version__ = "0.1.0"
 
 # Core client
 from .client import ACSClient
@@ -101,4 +107,3 @@ __all__ = [
     # CLI
     "cli_main",
 ]
-
